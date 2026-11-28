@@ -7,7 +7,7 @@ import { saveBrowserLocale } from "@/i18n/browser-locale";
 
 /** Policy pages keep their cookie-based language switch on the current URL. */
 export function LandingLanguageButton({ target, label }: { target: "vi" | "en"; label: string }) {
-  return <button type="button" className="football-guest-landing__language" aria-label={label}
+  return <button type="button" className="football-guest-landing__language" aria-label={`${target.toUpperCase()} — ${label}`}
     onClick={() => { saveBrowserLocale(target); window.location.reload(); }}>
     <Globe size={18} aria-hidden="true" /><span lang={target}>{target.toUpperCase()}</span>
   </button>;
@@ -18,7 +18,7 @@ export function LandingLanguageLink({ target, label }: { target: "vi" | "en"; la
     <a
       href={target === "en" ? "/en" : "/"}
       className="football-guest-landing__language"
-      aria-label={label}
+      aria-label={`${target.toUpperCase()} — ${label}`}
       onClick={(event) => {
         saveBrowserLocale(target);
         event.currentTarget.hash = window.location.hash;

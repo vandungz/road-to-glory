@@ -19,12 +19,14 @@ import type { SeasonRecord } from "@/types/game";
 async function verifyGameOwnership(gameId: string) {
   return requireGameOwnership(gameId);
 }
+const gameOwnerInputSchema = z.object({ gameId: z.string().uuid() });
 
 export async function saveSeasonProgress(input: unknown) {
-  const { gameId, playersUpdate } = saveSeasonProgressSchema.parse(input);
-  const owner = await verifyGameOwnership(gameId);
+  const target = gameOwnerInputSchema.parse(input);
+  const owner = await verifyGameOwnership(target.gameId);
   await checkRateLimit(owner.id);
   assertLegacyWritesEnabled();
+  const { gameId, playersUpdate } = saveSeasonProgressSchema.parse(input);
 
   const ownedPlayers = await prisma.careerPlayer.findMany({
     where: {
@@ -69,6 +71,9 @@ export async function saveSeasonProgress(input: unknown) {
 export async function updateSeasonProgressAction(
   params: unknown
 ): Promise<{ walletBalance: number; influenceScore: number; shopInventory: ShopInventoryEntry[]; revision: number }> {
+  const { id: userId } = await requireAuthenticatedUser();
+  await checkRateLimit(userId);
+  assertLegacyWritesEnabled();
   const validated: SeasonProgressUpdate = seasonProgressUpdateSchema.parse(params) as SeasonProgressUpdate;
   const {
     playerId,
@@ -89,10 +94,6 @@ export async function updateSeasonProgressAction(
     matchRatingThisSeason,
     transferFeeThisSeason,
   } = validated;
-
-  const { id: userId } = await requireAuthenticatedUser();
-  await checkRateLimit(userId);
-  assertLegacyWritesEnabled();
 
   const player = await prisma.careerPlayer.findUnique({
     where: { id: playerId },

@@ -74,8 +74,8 @@ const initCareerPlayerSchema = z.object({
   preferredFoot: z.enum(["Left", "Right", "Both"]),
   currentContinentalCup: z.string(),
   setupToken: z.string().min(1).max(4096),
-  statsTimeline: z.array(statSnapshotSchema),
-  clubStints: z.array(clubStintSchema),
+  statsTimeline: z.array(statSnapshotSchema).max(64),
+  clubStints: z.array(clubStintSchema).max(64),
   /** Accepted only for old callers; init always generates hiddenStats server-side. */
   hiddenStats: hiddenStatsSchema.optional(),
   contractYearsTotal: z.number().int().min(1).max(10).optional(),
@@ -95,8 +95,8 @@ const saveCareerPlayerSchema = z.object({
   retireAge: z.number().int().min(10).max(70),
   careerLength: z.number().int().min(1).max(30),
   peakOvr: z.number().int().min(1).max(99).optional(),
-  statsTimeline: z.array(statSnapshotSchema),
-  clubStints: z.array(clubStintSchema),
+  statsTimeline: z.array(statSnapshotSchema).max(64),
+  clubStints: z.array(clubStintSchema).max(64),
   // Client resume không có hiddenStats (server-only invariant) → null khi save thẻ
   hiddenStats: hiddenStatsSchema.nullish(),
   achievements: z.any().optional(),
@@ -119,11 +119,13 @@ type SavePlayerParams = z.infer<typeof saveCareerPlayerSchema>;
 const getCareerPlayerSchema = z.object({
   playerId: z.string().uuid(),
 });
+const gameOwnerInputSchema = z.object({ gameId: z.string().uuid() });
 
 export async function initCareerPlayerAction(input: unknown): Promise<{ id: string; checkpointVersion: number; portraitId: string | null }> {
-  const params: InitCareerParams = initCareerPlayerSchema.parse(input);
-  const owner = await requireGameOwnership(params.gameId);
+  const target = gameOwnerInputSchema.parse(input);
+  const owner = await requireGameOwnership(target.gameId);
   await checkRateLimit(owner.id);
+  const params: InitCareerParams = initCareerPlayerSchema.parse(input);
 
   const setupToken = verifyCareerSetupToken({
     token: params.setupToken,
@@ -254,9 +256,10 @@ export async function getCareerPlayerAction(input: unknown) {
 }
 
 export async function saveCareerPlayer(input: unknown) {
-  const params: SavePlayerParams = saveCareerPlayerSchema.parse(input);
-  const owner = await requireGameOwnership(params.gameId);
+  const target = gameOwnerInputSchema.parse(input);
+  const owner = await requireGameOwnership(target.gameId);
   await checkRateLimit(owner.id);
+  const params: SavePlayerParams = saveCareerPlayerSchema.parse(input);
 
   const {
     gameId,

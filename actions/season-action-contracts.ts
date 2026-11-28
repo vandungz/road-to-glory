@@ -99,7 +99,7 @@ export const seasonProgressUpdateSchema = z.object({
       age: z.number().int().min(10).max(70),
       ovr: z.number().int().min(1).max(99),
     }).catchall(z.number()),
-  ),
+  ).max(64),
   clubStints: z.array(z.object({
     clubId: z.string(),
     clubName: z.string(),
@@ -112,7 +112,7 @@ export const seasonProgressUpdateSchema = z.object({
     ovrAtLeaving: z.number().int(),
     wageAtJoining: z.number().int().optional(),
     feePaid: z.number().int().optional(),
-  })),
+  })).max(64),
   achievements: z.unknown(),
   currentContinentalCup: z.string(),
   seasonHistory: z.record(z.string(), z.any()),
@@ -307,5 +307,5 @@ export const evolvePlayerStatsSchema = z.object({
   evolutions: z.array(z.object({
     stat: z.string(),
     delta: z.number().int(),
-  })),
+  })).max(14),
 });

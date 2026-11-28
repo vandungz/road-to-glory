@@ -9,6 +9,8 @@
     "lint": "eslint",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
+    "test:unit": "vitest run",
+    "test:production": "playwright test -c playwright.production.config.ts",
     "check:auth-recovery": "tsx --tsconfig tests/tsconfig.json tests/auth-recovery.test.tsx",
     "check:auth-session": "tsx tests/auth-session.test.ts && tsx tests/zod-csp.test.ts && tsx tests/security/login-failure-budget.test.ts",
     "check:oauth-csp": "tsx tests/security-policy.test.ts && tsx tests/middleware-csp.test.ts && tsx tests/oauth-form-csp.browser.ts",
@@ -46,8 +48,8 @@
     "seed:pve": "tsx scripts/seed-pve-catalog.ts"
   },
   "dependencies": {
-    "@prisma/adapter-pg": "^7.8.0",
-    "@prisma/client": "^7.8.0",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "@supabase/ssr": "^0.12.0",
     "@supabase/supabase-js": "^2.110.2",
     "@tanstack/react-query": "^5.101.2",
@@ -65,25 +67,27 @@
     "react": "19.1.10",
     "react-dom": "19.1.10",
     "tailwind-merge": "^3.6.0",
-    "zod": "^4.4.3",
+    "zod": "^4.6.7",
     "zustand": "^5.0.14"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@eslint/eslintrc": "^3",
     "@playwright/test": "^1.64.1",
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^24.10.1",
     "@types/pg": "^8.20.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "dotenv": "^17.4.2",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
-    "prisma": "^7.8.0",
+    "prisma": "^7.10.1",
     "puppeteer-core": "^25.16.0",
     "tailwindcss": "^4",
     "tsx": "^4.22.4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "5.1.2"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

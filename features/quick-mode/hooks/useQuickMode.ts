@@ -26,8 +26,8 @@ export function useQuickMode() {
         setState(saved);
         setIsResolving(true);
         let active = true;
-        prepareQuickWheelAction(saved).then(next => { if (active)
-            setView(next); })
+        prepareQuickWheelAction(saved).then(next => { if (active) {
+            setState(next.state); setView(next); } })
             .catch(() => { if (active)
             setError(true); })
             .finally(() => {
@@ -89,7 +89,8 @@ export function useQuickMode() {
         setIsResolving(true);
         setError(false);
         try {
-            setView(await prepareQuickWheelAction(state));
+            const next = await prepareQuickWheelAction(state);
+            setState(next.state); setView(next);
         }
         catch {
             setError(true);

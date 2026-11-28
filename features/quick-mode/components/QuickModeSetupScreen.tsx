@@ -65,15 +65,15 @@ export function QuickModeSetupScreen() {
           <div className="football-quick-setup__form" data-guide="quick-fields">
             <label>
               <span>{ui("playerName")}</span>
-              <input value={name} onChange={(event) => setName(event.target.value)} placeholder={ui("egSamTaylor")} maxLength={40} autoFocus />
+              <input value={name} onChange={(event) => setName(event.target.value)} placeholder={ui("egSamTaylor")} maxLength={40} autoFocus disabled={!quick.hydrated} />
             </label>
             <div className="football-quick-field">
               <span>{ui("country")}</span>
-              <FilterSelect label={ui("country")} value={nationality} onChange={setNationality} searchable options={nationalityOptions.map((country) => ({ value: country, label: country }))} />
+              <FilterSelect label={ui("country")} value={nationality} onChange={setNationality} disabled={!quick.hydrated} searchable options={nationalityOptions.map((country) => ({ value: country, label: country }))} />
             </div>
             <div className="football-quick-field">
               <span>{ui("position")}</span>
-              <FilterSelect label={ui("position")} value={position} onChange={(value) => setPosition(value as QuickPosition)} options={QUICK_POSITIONS.map((item) => ({ value: item, label: item }))} />
+              <FilterSelect label={ui("position")} value={position} onChange={(value) => setPosition(value as QuickPosition)} disabled={!quick.hydrated} options={QUICK_POSITIONS.map((item) => ({ value: item, label: item }))} />
             </div>
           </div>
           <div className="football-quick-setup__footer" data-guide="quick-start">

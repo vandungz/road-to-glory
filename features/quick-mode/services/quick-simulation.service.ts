@@ -163,8 +163,10 @@ export function getQuickWheel(state: QuickModeState, leagues: QuickLeagueOption[
         return { key: "ballon-dor", items: getBallonDorPool({ ...outcomeContext, position: player.position, goals: state.finale.goals, assists: state.finale.assists }) };
     if (state.finaleStep === 3)
         return { key: "other-awards-gate", items: [{ value: "yes", label: "CÓ", weight: 52 }, { value: "no", label: "KHÔNG", weight: 48 }] };
-    if (state.finaleStep === 4)
-        return { key: "other-awards-count", items: getBoundedCountPool(5).filter((item) => item.value > 0) };
+    if (state.finaleStep === 4) {
+        const eligible = getIndividualAwardPool(player.position, [], state.finale.goals, state.finale.assists).filter(item => item.active).length;
+        return { key: "other-awards-count", items: getBoundedCountPool(Math.min(5, eligible)).filter((item) => item.value > 0) };
+    }
     const awardItems = getIndividualAwardPool(player.position, state.finale.otherAwardTypes, state.finale.goals, state.finale.assists);
     return {
         key: "other-award-type",
@@ -340,6 +342,12 @@ function finalizeClub(state: QuickModeState, draft: QuickClubDraft, player: Quic
     };
 }
 export function getQuickView(state: QuickModeState, leagues: QuickLeagueOption[], clubs: QuickClubOption[]): QuickModeView {
+    // Older saves may request more unique awards than their position can receive.
+    if (state.phase === "finale" && state.finaleStep >= 5 && state.finale.otherAwardCount !== null) {
+        const eligible = getIndividualAwardPool(state.player.position, [], state.finale.goals, state.finale.assists).filter(item => item.active).length;
+        const count = Math.min(state.finale.otherAwardCount, eligible);
+        state = { ...state, phase: state.finale.otherAwardTypes.length >= count ? "complete" : "finale", finale: { ...state.finale, otherAwardCount: count } };
+    }
     const stats = applyImprovements(state.player.stats, state.clubDraft.improvements);
     return { state, activeWheel: getQuickWheel(state, leagues, clubs), stats, overall: getQuickOverall(stats), statKeys: getQuickStatKeys(state.player.position) };
 }

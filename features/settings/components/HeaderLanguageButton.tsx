@@ -15,7 +15,7 @@ export function HeaderLanguageButton({ disabled = false }: { disabled?: boolean 
   const [pending, startTransition] = useTransition();
   const target = locale === "vi" ? "en" : "vi";
   return <button type="button" className="football-header-language"
-    aria-label={t("switchLanguage")} disabled={disabled || pending || guide?.page?.paused} aria-busy={pending}
+    aria-label={`${target.toUpperCase()} — ${t("switchLanguage")}`} disabled={disabled || pending || guide?.page?.paused} aria-busy={pending}
     onClick={() => {
       saveBrowserLocale(target);
       startTransition(() => router.refresh());

@@ -16,6 +16,8 @@
 /output/audio-source/
 /playwright-report/
 /test-results/
+/.vitest/
+/supabase/.temp/
 /.playwright-mcp/
 /.hallmark/before/
 /.hallmark/after/
