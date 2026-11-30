@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <title>Road to Glory</title>
+  <rect width="96" height="96" rx="22" fill="#B9361C"/>
+  <circle cx="48" cy="48" r="32" fill="#FFFDF8"/>
+  <g fill="#B9361C" stroke="#B9361C" stroke-width="4" stroke-linejoin="round">
+    <path d="m48 33 15 11-6 17H39l-6-17Z"/>
+    <path d="M48 16v17m15 11 16-5M57 61l10 13M39 61 29 74m4-30-16-5" fill="none"/>
+  </g>
+</svg>
