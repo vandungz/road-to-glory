@@ -29,8 +29,10 @@ export async function PolicyDocument({ kind }: { kind: PolicyKind }) {
       <PageGuide id="policy" />
       <header className="football-policy__header">
         <Link className="football-guest-landing__brand" href="/">Road to Glory</Link>
-        <HelpButton /><SupportLink iconOnly />
-        <LandingLanguageButton label={copy.switchLanguage} target={english ? "vi" : "en"} />
+        <div className="football-landing-utilities">
+          <HelpButton /><SupportLink iconOnly />
+          <LandingLanguageButton label={copy.switchLanguage} target={english ? "vi" : "en"} />
+        </div>
       </header>
       <main className="football-policy__main">
         <header>
