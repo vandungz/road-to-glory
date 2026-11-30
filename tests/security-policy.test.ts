@@ -9,10 +9,10 @@ for (let slot = 0; slot <= 10; slot++) assert.equal(parseSquadSlot(String(slot))
 for (const value of ["", "01", "+1", " 1", "1 ", "1e0", "1.0", "0x1", "-1", "11", "0.png", "0.svg", "10abc", "1%2epng", "Infinity"]) {
   assert.equal(parseSquadSlot(value), null, `Reject noncanonical slot ${value}`);
 }
-for (const url of ["/classic/id/draft/0.png", "/id/draft/0.svg", "/classic/id/transfer/0.jpg", "/auth/callback.png", "/dev/fixture.webp", "/privacy", "/quick/play"]) {
+for (const url of ["/classic/id/draft/0.png", "/id/draft/0.svg", "/classic/id/transfer/0.jpg", "/auth/callback.png", "/dev/fixture.webp", "/privacy", "/quick/play", "/icon.svg/private", "/apple-icon.png/private", "/classic/icon.svg"]) {
   assert.equal(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url }), true, `Protect document path ${url}`);
 }
-for (const url of ["/_next/static/chunk.js", "/_next/image?url=photo.png", "/media/editorial/trophy-collection.webp", "/media/landing/career-gameplay-v2.mp4", "/favicon.ico"]) {
+for (const url of ["/_next/static/chunk.js", "/_next/image?url=photo.png", "/media/editorial/trophy-collection.webp", "/media/landing/career-gameplay-v2.mp4", "/favicon.ico", "/icon.svg", "/icon.svg?brand=rtg", "/apple-icon.png", "/apple-icon.png?brand=rtg"]) {
   assert.equal(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url }), false, `Leave real static asset ${url} cacheable`);
 }
 const production = contentSecurityPolicy("testnonce", true);
