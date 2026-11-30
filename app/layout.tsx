@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Oswald, Be_Vietnam_Pro } from "next/font/google";
 import { connection } from "next/server";
 import { headers } from "next/headers";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import "./styles/features/career-workspace.css";
 import "./styles/foundation/filters.css";
@@ -63,12 +64,13 @@ export default async function RootLayout({
     <html lang={locale} suppressHydrationWarning className={`${oswald.variable} ${bodyFont.variable}`}>
       <body className="antialiased">
         <NextIntlClientProvider>
-          {process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_GAME_ANALYTICS === "1" && <GameEntryAnalytics />}
+          {process.env.NODE_ENV === "production" && <GameEntryAnalytics />}
           <div className="football-desktop-content">
             <AppProviders>{children}</AppProviders>
           </div>
           <DesktopNotice />
         </NextIntlClientProvider>
+        {process.env.NODE_ENV === "production" && <SpeedInsights />}
       </body>
     </html>
   );

@@ -1,15 +1,13 @@
 "use client";
 
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics } from "@vercel/analytics/next";
 
 export function GameEntryAnalytics() {
   return (
     <Analytics
       debug={false}
-      route={null}
       beforeSend={(event) => {
-        // This integration measures the guest funnel only.
-        if (event.type !== "event") return null;
+        // Keep auth tokens and query parameters out of analytics payloads.
         const url = new URL(event.url, window.location.origin);
         url.search = "";
         url.hash = "";

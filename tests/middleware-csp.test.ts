@@ -41,7 +41,7 @@ async function main() {
     assert.equal(english.headers.get("x-middleware-request-x-football-landing-locale"), "en");
     assert.equal(english.cookies.get("football-life-locale")?.value, "en");
     assert.equal(english.headers.get("X-Frame-Options"), "DENY");
-    for (const path of ["/robots.txt", "/sitemap.xml"]) {
+    for (const path of ["/robots.txt", "/sitemap.xml", "/_vercel/insights/script.js", "/_vercel/insights/view", "/_vercel/speed-insights/script.js", "/_vercel/speed-insights/vitals"]) {
       const crawler = await middleware(new NextRequest(`https://example.invalid${path}`, {
         headers: { "x-forwarded-proto": "https" },
       }));

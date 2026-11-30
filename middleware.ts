@@ -45,7 +45,7 @@ export async function middleware(request: NextRequest) {
   if (["/privacy", "/terms", "/robots.txt", "/sitemap.xml"].includes(pathname)) {
     return withSecurityHeaders(next());
   }
-  if (process.env.NEXT_PUBLIC_GAME_ANALYTICS === "1" && pathname.startsWith("/_vercel/insights/")) {
+  if (pathname.startsWith("/_vercel/insights/") || pathname.startsWith("/_vercel/speed-insights/")) {
     return withSecurityHeaders(next());
   }
   if (isProduction && (pathname === "/dev" || pathname.startsWith("/dev/"))) {
