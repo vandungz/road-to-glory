@@ -13,7 +13,7 @@ test("Vietnam is available with its flag, continental competition and local name
   expect(NATIONALITY_POOL.filter(({ value }) => value === "Vietnam")).toHaveLength(1);
   expect(getFlagEmoji("Vietnam")).toBe("🇻🇳");
   expect(getNationalContinentalCup("Vietnam")).toBe("AFC Asian Cup");
-  expect(generateFictionalName("Vietnam")).toMatch(/^(Nguyễn|Trần|Lê|Phạm|Hoàng|Huỳnh|Phan|Vũ|Đặng|Bùi) /);
+  expect(generateFictionalName("Vietnam")).toMatch(/^(Nguyễn|Trần|Lê|Phạm|Hoàng|Huỳnh|Phan|Vũ|Đặng|Bùi|Đỗ|Hồ|Ngô|Dương|Lý|Đinh|Trương|Võ|Đoàn|Mai) /);
 });
 
 test("count buckets retain deterministic weights, cover contiguous integers and resolve inclusive bounds", () => {

@@ -5,7 +5,14 @@
 import { visualRandomInt as resolveRandomInt } from "./visual-random";
 
 const FIRST_NAMES: Record<string, string[]> = {
-  Vietnam: ["Minh Anh", "Quang Huy", "Đức Anh", "Tuấn Anh", "Hoàng Nam", "Gia Bảo", "Minh Quân", "Đức Minh", "Quốc Bảo", "Thanh Sơn"],
+  Vietnam: [
+    "Minh Anh", "Quang Huy", "Đức Anh", "Tuấn Anh", "Hoàng Nam", "Gia Bảo", "Minh Quân", "Đức Minh", "Quốc Bảo", "Thanh Sơn",
+    "Văn An", "Văn Bình", "Văn Dũng", "Văn Đức", "Văn Hải", "Văn Hậu", "Văn Hiếu", "Văn Hoàng", "Văn Hùng", "Văn Khang",
+    "Văn Khánh", "Văn Kiên", "Văn Long", "Văn Minh", "Văn Nam", "Văn Phong", "Văn Phúc", "Văn Quân", "Văn Sơn", "Văn Tài",
+    "Văn Thành", "Văn Thắng", "Văn Thiện", "Văn Tiến", "Văn Toàn", "Văn Trung", "Văn Trường", "Văn Tuấn", "Văn Việt", "Văn Vũ",
+    "Công Phúc", "Công Thành", "Đình Duy", "Đình Khải", "Đức Huy", "Đức Phát", "Duy Khang", "Duy Mạnh", "Gia Hưng", "Gia Khánh",
+    "Hải Đăng", "Hữu Đạt", "Hữu Nghĩa", "Minh Khoa", "Minh Triết", "Ngọc Tân", "Quang Minh", "Quốc Việt", "Thanh Tùng", "Xuân Bách",
+  ],
   England: ["Harry", "John", "Jack", "George", "James", "Thomas", "Charlie", "Oliver", "William", "Daniel"],
   France: ["Pierre", "Jean", "Lucas", "Hugo", "Antoine", "Clément", "Mathieu", "Théo", "Nicolas", "Alexandre"],
   Spain: ["Diego", "Carlos", "Javier", "Álvaro", "Sergio", "Manuel", "Alejandro", "Pablo", "Mateo", "Adrián"],
@@ -18,7 +25,7 @@ const FIRST_NAMES: Record<string, string[]> = {
 };
 
 const LAST_NAMES: Record<string, string[]> = {
-  Vietnam: ["Nguyễn", "Trần", "Lê", "Phạm", "Hoàng", "Huỳnh", "Phan", "Vũ", "Đặng", "Bùi"],
+  Vietnam: ["Nguyễn", "Trần", "Lê", "Phạm", "Hoàng", "Huỳnh", "Phan", "Vũ", "Đặng", "Bùi", "Đỗ", "Hồ", "Ngô", "Dương", "Lý", "Đinh", "Trương", "Võ", "Đoàn", "Mai"],
   England: ["Smith", "Jones", "Taylor", "Brown", "Williams", "Wilson", "Johnson", "Davies", "Robinson", "Wright"],
   France: ["Martin", "Bernard", "Dubois", "Thomas", "Robert", "Richard", "Petit", "Durand", "Leroy", "Moreau"],
   Spain: ["García", "Fernández", "González", "Rodríguez", "López", "Martínez", "Sánchez", "Pérez", "Gómez", "Díaz"],
