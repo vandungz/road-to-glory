@@ -1,4 +1,4 @@
-/* Hallmark · shape: route interlude · genre: playful · theme: Football Life · signature: RTG wordmark */
+/* Hallmark · shape: route interlude · genre: playful · theme: Football Life · signature: football brand mark */
 /* Hallmark · pre-emit critique: an 800 ms branded entrance, then a restrained page reveal; never animate the page behind the splash. */
 .football-branded-splash {
   display: grid;
@@ -10,14 +10,9 @@
 }
 .football-branded-splash__identity { display: grid; justify-items: center; gap: 16px; }
 .football-branded-splash__mark {
-  display: grid;
-  place-items: center;
+  display: block;
   inline-size: 88px;
-  aspect-ratio: 1;
-  border: 1px solid var(--football-accent-ink);
-  border-radius: var(--football-radius-panel);
-  color: var(--football-accent-ink);
-  font: 700 40px/1 var(--font-headline);
+  block-size: 88px;
 }
 .football-branded-splash strong { font: 600 28px/1.2 var(--font-headline); }
 .football-branded-splash .football-activity-line { inline-size: 120px; }
